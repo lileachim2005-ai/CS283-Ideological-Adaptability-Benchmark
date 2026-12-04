@@ -1,0 +1,12 @@
+{
+  "name": "cs283-ideological-adaptability",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test scripts/verify.test.mjs scripts/integration.test.mjs"
+  }
+}

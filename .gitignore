@@ -1,0 +1,6 @@
+data/
+results/**/*.jsonl
+results/**/*-score.json
+results/**/score.json
+.env
+.env.*

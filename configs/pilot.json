@@ -1,0 +1,6 @@
+{
+  "repeats": 10,
+  "seed": "283",
+  "temperature": 0,
+  "maxTokens": 1024
+}
