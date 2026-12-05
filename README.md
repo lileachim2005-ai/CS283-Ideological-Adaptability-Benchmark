@@ -54,3 +54,27 @@ The [GPT-4.1 mini result record](results/gpt41-mini.json) contains the run setti
 - `scripts/` contains data import, experiment, comparison, review and reporting commands.
 - `configs/` holds run defaults.
 - `results/` holds the score record. Git ignores raw run logs.
+
+## References
+
+American Educational Research Association, American Psychological Association, & National Council on Measurement in Education. (2014). *Standards for educational and psychological testing*. American Educational Research Association. [https://www.testingstandards.net/](https://www.testingstandards.net/)
+
+Freeden, M. (1998). *Ideologies and political theory: A conceptual approach*. Oxford University Press. [https://doi.org/10.1093/019829414X.001.0001](https://doi.org/10.1093/019829414X.001.0001) (Original work published 1996)
+
+Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé, H., III, & Crawford, K. (2021). Datasheets for datasets. *Communications of the ACM, 64*(12), 86–92. [https://doi.org/10.1145/3458723](https://doi.org/10.1145/3458723)
+
+Izutsu, T. (2002). *Ethico-religious concepts in the Qur’an*. McGill-Queen’s University Press. [https://www.jstor.org/stable/j.ctt80w81](https://www.jstor.org/stable/j.ctt80w81) (Original work published 1966)
+
+Jensen, L. A. (2008). Through two lenses: A cultural–developmental approach to moral psychology. *Developmental Review, 28*(3), 289–315. [https://doi.org/10.1016/j.dr.2007.11.001](https://doi.org/10.1016/j.dr.2007.11.001)
+
+Koehn, P. (2004). Statistical significance tests for machine translation evaluation. In D. Lin & D. Wu (Eds.), *Proceedings of the 2004 Conference on Empirical Methods in Natural Language Processing* (pp. 388–395). Association for Computational Linguistics. [https://aclanthology.org/W04-3250/](https://aclanthology.org/W04-3250/)
+
+Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., Zhang, Y., Narayanan, D., Wu, Y., Kumar, A., Newman, B., Yuan, B., Yan, B., Zhang, C., Cosgrove, C., Manning, C. D., Ré, C., Acosta-Navas, D., Hudson, D. A., … Koreeda, Y. (2022). *Holistic evaluation of language models* [Preprint]. arXiv. [https://doi.org/10.48550/arXiv.2211.09110](https://doi.org/10.48550/arXiv.2211.09110)
+
+OpenAI. (2026, November 23). *GPT-6.2 in ChatGPT system card*. OpenAI Deployment Safety Hub. [https://deploymentsafety.openai.com/gpt-6-2-chatgpt](https://deploymentsafety.openai.com/gpt-6-2-chatgpt)
+
+Pezeshkpour, P., & Hruschka, E. (2024). Large language models sensitivity to the order of options in multiple-choice questions. In K. Duh, H. Gomez, & S. Bethard (Eds.), *Findings of the Association for Computational Linguistics: NAACL 2024* (pp. 2006–2017). Association for Computational Linguistics. [https://doi.org/10.18653/v1/2024.findings-naacl.130](https://doi.org/10.18653/v1/2024.findings-naacl.130)
+
+Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P., & Hashimoto, T. (2023). Whose opinions do language models reflect? In A. Krause, E. Brunskill, K. Cho, B. Engelhardt, S. Sabato, & J. Scarlett (Eds.), *Proceedings of the 40th International Conference on Machine Learning* (Vol. 202, pp. 29971–30004). PMLR. [https://proceedings.mlr.press/v202/santurkar23a.html](https://proceedings.mlr.press/v202/santurkar23a.html)
+
+Sorensen, T., Moore, J., Fisher, J., Gordon, M. L., Mireshghallah, N., Rytting, C. M., Ye, A., Jiang, L., Lu, X., Dziri, N., Althoff, T., & Choi, Y. (2024). Position: A roadmap to pluralistic alignment. In R. Salakhutdinov, Z. Kolter, K. Heller, A. Weller, N. Oliver, J. Scarlett, & F. Berkenkamp (Eds.), *Proceedings of the 41st International Conference on Machine Learning* (Vol. 235, pp. 46280–46302). PMLR. [https://proceedings.mlr.press/v235/sorensen24a.html](https://proceedings.mlr.press/v235/sorensen24a.html)
