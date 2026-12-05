@@ -40,3 +40,18 @@ for (const [name, group] of sections) {
 console.log(
   `| Overall | ${report.complete ? mean(scores) : "—"} | ${scores.length}/${report.units.length} |`,
 );
+
+if (report.units.some((unit) => unit.shared === true)) {
+  const commonCivilization = report.units
+    .filter((unit) => unit.section === "Civilization" && unit.shared)
+    .map((unit) => unit.score);
+  const commonUnits = [
+    ...commonCivilization,
+    ...sections.get("Application").scores,
+    ...sections.get("Identification").scores,
+  ];
+  console.log(
+    `| Civilization on shared scenarios | ${mean(commonCivilization)} | ${commonCivilization.length} |`,
+  );
+  console.log(`| Overall on shared units | ${mean(commonUnits)} | ${commonUnits.length} |`);
+}

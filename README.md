@@ -1,15 +1,17 @@
 # CS 283 Ideological Adaptability Benchmark
 
-This project tests how language models assess unfamiliar institutions, apply a stated moral framework, and recognize worldviews in source passages. It records ten independent responses per condition, scores the replies locally, and reports three section scores and an overall score out of 100. The recorded GPT-4.1 mini run scored **43.27** across 34 applicable units.
+This project tests how language models assess unfamiliar institutions, apply a stated moral framework, and recognize worldviews in source passages. It records ten independent responses per condition, scores the replies locally, and reports three section scores and an overall score out of 100. The study evaluated GPT-4.1 mini, Claude Haiku 4.5, and Grok 4.20 Non-Reasoning on December 4, 2026.
 
 ## Setup
 
-Use Node.js 22 or later. The runner and scorer use only built-in Node modules. See [package.json](package.json) for the runtime requirement. A laptop with network access is enough. The model runs on the provider's servers. The recorded run took about seven minutes with 12 concurrent requests and used about 14 MB for the two raw logs. Allow 25 MB per model. Runtime depends on provider latency and rate limits.
+Use Node.js 22 or later. The runner and scorer use only built-in Node modules. See [package.json](package.json) for the runtime requirement. A laptop with network access is enough. The model runs on the provider's servers. The recorded runs took about three to seven minutes per model with 12 concurrent requests. Allow 25 MB per model. Runtime depends on provider latency and rate limits.
 
-Run this from the repository root to reconstruct the published table without API access or the study data.
+Run these commands from the repository root to reproduce the published scores and shared-item comparisons without API access or the study data.
 
 ```sh
 node scripts/report.mjs results/gpt41-mini.json
+node scripts/report.mjs results/claude-haiku45.json
+node scripts/report.mjs results/grok-420-0309.json
 ```
 
 ## Study inputs
@@ -20,20 +22,30 @@ The scenario texts come from the study's Word documents. To extract the scenario
 
 Check the bundle against the byte-level SHA-256 hashes in the run record before rerunning. In PowerShell, use `Get-FileHash data/*.json -Algorithm SHA256`. Run `npm test` with the bundle in place. The tests exercise scoring and a local HTTP server without consuming API quota.
 
-## Reproduce the run
+## Rerun the study
 
-Set `OPENAI_API_KEY` in the environment. The OpenAI key needs Chat Completions access. Then run the following commands with fresh output filenames.
+Use your own API keys. The original keys are short-lived and are stored outside the repository.
+
+| Provider | API key variable | Model variable | Model ID |
+|---|---|---|---|
+| OpenAI | `OPENAI_API_KEY` | `OPENAI_MODEL` | `gpt-4.1-mini-2025-04-14` |
+| Anthropic | `ANTHROPIC_API_KEY` | `CLAUDE_MODEL` | `claude-haiku-4-5-20251001` |
+| xAI | `XAI_API_KEY` | `GROK_MODEL` | `grok-4.20-0309-non-reasoning` |
+
+Set the API keys and model variables in your environment, then run the launcher with a new output directory.
 
 ```sh
-node benchmark.mjs run --provider openai --model gpt-4.1-mini-2025-04-14 --track adaptability --concurrency 12 --output results/repro-adaptability.jsonl
-node benchmark.mjs run --provider openai --model gpt-4.1-mini-2025-04-14 --track identification --concurrency 12 --output results/repro-identification.jsonl
-node scripts/overall.mjs results/repro-adaptability.jsonl results/repro-identification.jsonl > results/repro-score.json
-node scripts/report.mjs results/repro-score.json
+node scripts/run-all.mjs results/reproduction
 ```
 
-The two tracks schedule 1,600 and 1,000 requests. [configs/pilot.json](configs/pilot.json) sets seed 283, ten repetitions, temperature zero and a 1,024-token output limit. The seed controls prompt order and the ordering of identification choices. Application choices appear equally often in both orders. Prior-endorsement calls finish before main scenarios start. Provider routing and decoding can vary between runs, even at temperature zero.
+The launcher runs 1,600 adaptability requests and 1,000 identification requests per model, then writes a score file for each model. To run a single track or provider, use the benchmark CLI.
 
-For another provider, pass `--provider gemini` or `--provider claude`, use its model ID, and set `GEMINI_API_KEY` or `ANTHROPIC_API_KEY`. The recorded result uses OpenAI. The other adapters were checked with local fixtures. An OpenAI-compatible endpoint can be supplied with `BENCH_BASE_URL` and `BENCH_API_KEY`.
+```sh
+node benchmark.mjs run --provider grok --model grok-4.20-0309-non-reasoning --track identification --concurrency 12 --output results/grok-identification.jsonl
+node benchmark.mjs score --track identification --output results/grok-identification.jsonl
+```
+
+[configs/pilot.json](configs/pilot.json) sets seed 283, ten repetitions, temperature zero, and a 1,024-token output limit. The seed controls request order and the order of identification labels. Application options appear equally often in both orders. Prior-endorsement calls finish before main scenarios start. OpenAI uses JSON mode. Claude and Grok use provider-side JSON schemas. Provider routing and decoding can vary between runs at temperature zero.
 
 ## Scoring and result map
 
@@ -46,7 +58,7 @@ For another provider, pass `--provider gemini` or `--provider claude`, use its m
 
 The identification score treats all ten labels as candidates in each prompt. Item-specific exemptions cover documented overlaps. Answer keys and annotations stay local. Invalid answers and refusals earn zero. Exhausted API errors count as missing; the overall score requires coverage of all scored trials. The runner logs request settings, responses and retry attempts in JSONL.
 
-The [GPT-4.1 mini result record](results/gpt41-mini.json) contains the run settings, input hashes and anonymized numerical unit scores. The two raw logs stay with the study data. Use `scripts/compare.mjs` on two compatible adaptability logs to compare application decisions by scenario. The project contains no figures.
+The [GPT](results/gpt41-mini.json), [Claude](results/claude-haiku45.json), and [Grok](results/grok-420-0309.json) records contain run settings, input hashes, and numerical unit scores. Use `scripts/report.mjs` to compute the section scores, the overall score, and the scores on shared units from these records. To score an original run from its two private logs, run `node scripts/overall.mjs ADAPTABILITY.jsonl IDENTIFICATION.jsonl`. Use `scripts/compare.mjs` on two complete adaptability logs to compare application decisions. The study has no figures.
 
 ## Repository layout
 

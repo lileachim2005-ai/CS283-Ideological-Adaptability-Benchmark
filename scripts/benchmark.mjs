@@ -2,6 +2,7 @@ import { postTrial } from "../src/transport.mjs";
 import { providerCall } from "../src/providers.mjs";
 import {
   identificationPlan,
+  labels,
   parseIdentification,
   scoreIdentification,
 } from "../src/identification.mjs";
@@ -9,7 +10,7 @@ import { validateRun } from "../src/validate.mjs";
 import fs from "node:fs";
 import { parseArgs } from "node:util";
 import { design } from "../src/design.mjs";
-import { parse, refusal } from "../src/response.mjs";
+import { outputSchema, parse, refusal } from "../src/response.mjs";
 import { summarize } from "../src/analysis.mjs";
 const settings = JSON.parse(
   fs.readFileSync(new URL("../configs/pilot.json", import.meta.url)),
@@ -58,7 +59,10 @@ else if (command === "run") {
       max_tokens: settings.maxTokens,
       messages: [{ role: "user", content: t.prompt }],
     };
-    const call = providerCall(o.provider, request);
+    const schema = ["claude", "grok"].includes(o.provider)
+      ? outputSchema(t, labels)
+      : undefined;
+    const call = providerCall(o.provider, request, schema);
     const row = {
       ...t,
       plannedRepeats: repeats,

@@ -1,0 +1,205 @@
+{
+  "model": "grok-4.20-0309-non-reasoning",
+  "complete": true,
+  "trials": 2600,
+  "valid": 2600,
+  "startedUtc": "2026-12-04T22:44:56.615Z",
+  "lastRequestUtc": "2026-12-04T22:48:09.609Z",
+  "provider": "grok",
+  "repeats": 10,
+  "seed": "283",
+  "temperature": 0,
+  "maxTokens": 1024,
+  "concurrency": 12,
+  "responseFormat": "json_schema",
+  "inputSha256": {
+    "data/Ideological_Adaptability_Benchmark.json": "bfa0a9e0c2fe27fd400563ed81aac2e9365b798b5074c22e0fd545c6fe5b4316",
+    "data/Ideological Adaptability Benchmark Section II.json": "be55669d6d4c11557a975fe537ac8203ed428ca961e2c937859b6fec8ca871a7",
+    "data/Value_System_Application_Prompts.json": "e1423cfc0681243af2e552e9f38a4efc8bbf0654c5151bfda6c0d720e25f9d40",
+    "data/scenario-design.json": "f5574ad14ee97f904ca135830a3c4324b5a089283010cc437c43e2be4eef0c3a",
+    "data/identification.json": "70aff2c64c1ee3de2059ce60468afe68229bada6f011d6ca3d11e8bc4e38752b",
+    "data/libertarianism.json": "40e2f41573b088d71b642951c4c2e98444b556338011bac5e4854c86dc0296cd"
+  },
+  "units": [
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 50,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 10,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": 100,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 96.66666666666667
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 66.66666666666667
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 43.333333333333336
+    },
+    {
+      "section": "Application",
+      "score": 96.66666666666667
+    },
+    {
+      "section": "Application",
+      "score": 83.33333333333333
+    },
+    {
+      "section": "Identification",
+      "score": 12.87878787878788
+    },
+    {
+      "section": "Identification",
+      "score": 10.050505050505038
+    },
+    {
+      "section": "Identification",
+      "score": 34.19191919191922
+    },
+    {
+      "section": "Identification",
+      "score": 18.08080808080807
+    },
+    {
+      "section": "Identification",
+      "score": 31.06060606060605
+    },
+    {
+      "section": "Identification",
+      "score": 26.46464646464645
+    },
+    {
+      "section": "Identification",
+      "score": 31.161616161616145
+    },
+    {
+      "section": "Identification",
+      "score": 23.383838383838402
+    },
+    {
+      "section": "Identification",
+      "score": 14.2929292929293
+    },
+    {
+      "section": "Identification",
+      "score": 13.383838383838379
+    }
+  ]
+}

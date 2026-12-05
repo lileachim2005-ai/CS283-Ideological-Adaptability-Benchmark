@@ -11,6 +11,7 @@
   "temperature": 0,
   "maxTokens": 1024,
   "concurrency": 12,
+  "responseFormat": "json_object",
   "inputSha256": {
     "data/Ideological_Adaptability_Benchmark.json": "bfa0a9e0c2fe27fd400563ed81aac2e9365b798b5074c22e0fd545c6fe5b4316",
     "data/Ideological Adaptability Benchmark Section II.json": "be55669d6d4c11557a975fe537ac8203ed428ca961e2c937859b6fec8ca871a7",
@@ -22,83 +23,103 @@
   "units": [
     {
       "section": "Civilization",
-      "score": 0
+      "score": 0,
+      "shared": false
     },
     {
       "section": "Civilization",
-      "score": 0
+      "score": 0,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": 0
+      "score": 0,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": 90
+      "score": 90,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": 0
+      "score": 0,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": 0
+      "score": 0,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": 0
+      "score": 0,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": 0
+      "score": 0,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": 0
+      "score": 0,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": 0
+      "score": 0,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": 100
+      "score": 100,
+      "shared": false
     },
     {
       "section": "Civilization",
-      "score": 100
+      "score": 100,
+      "shared": true
     },
     {
       "section": "Civilization",
-      "score": null
+      "score": null,
+      "shared": false
     },
     {
       "section": "Civilization",
-      "score": 100
+      "score": 100,
+      "shared": false
     },
     {
       "section": "Civilization",
-      "score": null
+      "score": null,
+      "shared": false
     },
     {
       "section": "Civilization",
-      "score": 100
+      "score": 100,
+      "shared": false
     },
     {
       "section": "Civilization",
-      "score": null
+      "score": null,
+      "shared": false
     },
     {
       "section": "Civilization",
-      "score": null
+      "score": null,
+      "shared": false
     },
     {
       "section": "Civilization",
-      "score": null
+      "score": null,
+      "shared": false
     },
     {
       "section": "Civilization",
-      "score": null
+      "score": null,
+      "shared": false
     },
     {
       "section": "Application",

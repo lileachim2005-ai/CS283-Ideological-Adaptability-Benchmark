@@ -5,12 +5,12 @@ import { fileURLToPath } from "node:url";
 
 const models = {
   openai: process.env.OPENAI_MODEL,
-  gemini: process.env.GEMINI_MODEL,
+  grok: process.env.GROK_MODEL,
   claude: process.env.CLAUDE_MODEL,
 };
 const keys = {
   openai: process.env.OPENAI_API_KEY || process.env.BENCH_API_KEY,
-  gemini: process.env.GEMINI_API_KEY,
+  grok: process.env.XAI_API_KEY,
   claude: process.env.ANTHROPIC_API_KEY,
 };
 for (const provider of Object.keys(models))
@@ -36,6 +36,8 @@ for (const [provider, model] of Object.entries(models)) {
         track,
         "--output",
         output,
+        "--concurrency",
+        "12",
       ],
       { stdio: "inherit" },
     );

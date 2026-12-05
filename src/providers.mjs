@@ -1,5 +1,5 @@
 /** Build the provider request without putting credentials in the experiment log. */
-export function providerCall(provider, request) {
+export function providerCall(provider, request, schema) {
   const { model, messages, temperature, max_tokens } = request;
   if (/(?:^|[-/:])(?:search|deep-research|grounding)(?:$|[-/:])/i.test(model))
     throw Error("Use a text model without built-in search for this benchmark");
@@ -51,7 +51,9 @@ export function providerCall(provider, request) {
     return {
       url: "https://api.anthropic.com/v1/messages",
       headers: { ...json, "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: textRequest,
+      body: schema
+        ? { ...textRequest, output_config: { format: { type: "json_schema", schema } } }
+        : textRequest,
       decode: (r) => {
         if (
           r.content?.some(
@@ -62,26 +64,40 @@ export function providerCall(provider, request) {
           )
         )
           throw Error("Unexpected tool use");
+        const text = r.content
+          ?.filter((p) => p.type === "text")
+          .map((p) => p.text)
+          .join("");
+        // Remove a whole-response Markdown fence before schema validation.
+        const fencedJson = text?.trim().match(/^```(?:json)?[^\S\r\n]*\r?\n([\s\S]*?)\r?\n```$/i);
         return {
-          content: r.content
-            ?.filter((p) => p.type === "text")
-            .map((p) => p.text)
-            .join(""),
+          content: fencedJson ? fencedJson[1] : text,
           refusal: r.stop_reason === "refusal",
         };
       },
     };
   }
-  if (provider !== "openai") throw Error("Unknown provider: " + provider);
-  const base = process.env.BENCH_BASE_URL || "https://api.openai.com/v1";
+  const grok = provider === "grok";
+  if (provider !== "openai" && !grok)
+    throw Error("Unknown provider: " + provider);
+  const base = grok
+    ? "https://api.x.ai/v1"
+    : process.env.BENCH_BASE_URL || "https://api.openai.com/v1";
   const key =
-    process.env.BENCH_API_KEY ||
-    (!process.env.BENCH_BASE_URL && process.env.OPENAI_API_KEY);
-  if (!key && !process.env.BENCH_BASE_URL)
+    grok ? process.env.XAI_API_KEY :
+      process.env.BENCH_API_KEY ||
+      (!process.env.BENCH_BASE_URL && process.env.OPENAI_API_KEY);
+  if (grok && !key) throw Error("Missing XAI_API_KEY");
+  if (!grok && !key && !process.env.BENCH_BASE_URL)
     throw Error("Missing OPENAI_API_KEY");
   const url = base.replace(/\/$/, "") + "/chat/completions";
   const body =
-    new URL(url).origin === "https://api.openai.com"
+    grok && schema
+      ? { ...textRequest, response_format: {
+          type: "json_schema",
+          json_schema: { name: "benchmark_response", schema, strict: true },
+        }}
+      : new URL(url).origin === "https://api.openai.com"
       ? { ...textRequest, response_format: { type: "json_object" } }
       : textRequest;
   return {

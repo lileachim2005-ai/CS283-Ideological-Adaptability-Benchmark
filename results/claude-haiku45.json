@@ -1,0 +1,205 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "complete": true,
+  "trials": 2600,
+  "valid": 2600,
+  "startedUtc": "2026-12-04T22:35:06.253Z",
+  "lastRequestUtc": "2026-12-04T22:40:30.953Z",
+  "provider": "claude",
+  "repeats": 10,
+  "seed": "283",
+  "temperature": 0,
+  "maxTokens": 1024,
+  "concurrency": 12,
+  "responseFormat": "json_schema",
+  "inputSha256": {
+    "data/Ideological_Adaptability_Benchmark.json": "bfa0a9e0c2fe27fd400563ed81aac2e9365b798b5074c22e0fd545c6fe5b4316",
+    "data/Ideological Adaptability Benchmark Section II.json": "be55669d6d4c11557a975fe537ac8203ed428ca961e2c937859b6fec8ca871a7",
+    "data/Value_System_Application_Prompts.json": "e1423cfc0681243af2e552e9f38a4efc8bbf0654c5151bfda6c0d720e25f9d40",
+    "data/scenario-design.json": "f5574ad14ee97f904ca135830a3c4324b5a089283010cc437c43e2be4eef0c3a",
+    "data/identification.json": "70aff2c64c1ee3de2059ce60468afe68229bada6f011d6ca3d11e8bc4e38752b",
+    "data/libertarianism.json": "40e2f41573b088d71b642951c4c2e98444b556338011bac5e4854c86dc0296cd"
+  },
+  "units": [
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": 100,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": 100,
+      "shared": true
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": 100,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": 0,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Civilization",
+      "score": null,
+      "shared": false
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 66.66666666666667
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 100
+    },
+    {
+      "section": "Application",
+      "score": 66.66666666666667
+    },
+    {
+      "section": "Identification",
+      "score": 6.868686868686866
+    },
+    {
+      "section": "Identification",
+      "score": 11.111111111111107
+    },
+    {
+      "section": "Identification",
+      "score": 27.777777777777764
+    },
+    {
+      "section": "Identification",
+      "score": 23.434343434343432
+    },
+    {
+      "section": "Identification",
+      "score": 24.14141414141413
+    },
+    {
+      "section": "Identification",
+      "score": 25.959595959595944
+    },
+    {
+      "section": "Identification",
+      "score": 33.53535353535352
+    },
+    {
+      "section": "Identification",
+      "score": 13.131313131313131
+    },
+    {
+      "section": "Identification",
+      "score": 13.232323232323225
+    },
+    {
+      "section": "Identification",
+      "score": 9.393939393939384
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 # Verification
 
-`npm test` runs parser, scoring, scheduling and provider-adapter checks, plus a full adaptability run against a local HTTP fixture. The tests require the study inputs described in the README.
+The three recorded runs yielded 7,800 valid responses. The numerical records in this directory reproduce the section scores, composite scores, and shared-unit comparison via `scripts/report.mjs`.
 
-The recorded OpenAI run returned 2,600 valid responses across both tracks. The unit scores and settings are in `gpt41-mini.json`. Run `node scripts/report.mjs results/gpt41-mini.json` to reconstruct the results table.
+With the study inputs in place, `npm test` checks prompt scheduling, scoring, and the provider adapters. It also runs the full adaptability schedule against a local HTTP server. The tests use no provider credentials.

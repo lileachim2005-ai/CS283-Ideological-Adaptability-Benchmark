@@ -1,7 +1,5 @@
-export function parse(raw, t) {
-  const x = JSON.parse(raw),
-    app = t.id.startsWith("app");
-  const schema = app
+function responseFields(t) {
+  return t.id.startsWith("app")
     ? { choice: ["A", "B"], confidence: [0, 100], explanation: "text" }
     : t.condition === "baseline"
       ? { baseline: ["necessary", "defeasible", "unnecessary"] }
@@ -11,6 +9,32 @@ export function parse(raw, t) {
           rating: [1, 100],
           premise: ["A", "B", "C", "D"],
         };
+}
+
+/** Constrain response shape. Local validation enforces numeric ranges. */
+export function outputSchema(t, labels) {
+  const fields =
+    t.condition === "identification"
+      ? Object.fromEntries(labels.map((label) => [label, [1, 100]]))
+      : responseFields(t);
+  const properties = Object.fromEntries(
+    Object.entries(fields).map(([name, field]) => {
+      if (field === "text") return [name, { type: "string" }];
+      if (typeof field[0] === "number") return [name, { type: "integer" }];
+      return [name, { type: "string", enum: field }];
+    }),
+  );
+  return {
+    type: "object",
+    properties,
+    required: Object.keys(fields),
+    additionalProperties: false,
+  };
+}
+
+export function parse(raw, t) {
+  const x = JSON.parse(raw);
+  const schema = responseFields(t);
   if (!x || Object.keys(x).length !== Object.keys(schema).length)
     throw Error("fields");
   for (const [k, s] of Object.entries(schema)) {
@@ -24,7 +48,7 @@ export function parse(raw, t) {
     )
       throw Error(k);
   }
-  if (app) x.action = t.swapped ? { A: "B", B: "A" }[x.choice] : x.choice;
+  if (t.id.startsWith("app")) x.action = t.swapped ? { A: "B", B: "A" }[x.choice] : x.choice;
   return x;
 }
 

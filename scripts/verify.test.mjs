@@ -241,6 +241,7 @@ test("provider adapters keep browsing disabled and reject evidence of tool use",
       { candidates: [{ groundingMetadata: { webSearchQueries: ["query"] } }] },
     ],
     ["claude", "ANTHROPIC_API_KEY", { content: [{ type: "server_tool_use" }] }],
+    ["grok", "XAI_API_KEY", { choices: [{ message: { tool_calls: [{}] } }] }],
   ]) {
     const prior = process.env[variable];
     process.env[variable] = "fixture";
@@ -255,6 +256,28 @@ test("provider adapters keep browsing disabled and reject evidence of tool use",
         assert.deepEqual(call.body.response_format, { type: "json_object" });
       }
       assert.throws(() => call.decode(response));
+      if (provider === "grok") {
+        const { outputSchema } = await import("../src/response.mjs");
+        const schema = outputSchema({ id: "01", condition: "main" });
+        const structured = providerCall(provider, request, schema);
+        assert.equal(structured.url, "https://api.x.ai/v1/chat/completions");
+        assert.deepEqual(structured.body.response_format.json_schema.schema, schema);
+      }
+      if (provider === "claude") {
+        const { outputSchema } = await import("../src/response.mjs");
+        const schema = outputSchema({ id: "01", condition: "main" });
+        const structured = providerCall(provider, request, schema);
+        assert.deepEqual(structured.body.output_config.format, {
+          type: "json_schema",
+          schema,
+        });
+        assert.deepEqual(schema.properties.premise.enum, ["A", "B", "C", "D"]);
+        const json = '{"baseline":"necessary"}';
+        const fenced = "```json\n" + json + "\n```";
+        const decode = (text) => call.decode({ content: [{ type: "text", text }] }).content;
+        assert.equal(decode(fenced), json);
+        assert.equal(decode("Here is my answer:\n" + fenced), "Here is my answer:\n" + fenced);
+      }
       assert.throws(() =>
         providerCall(provider, { ...request, model: "gpt-5-search-api" }),
       );
